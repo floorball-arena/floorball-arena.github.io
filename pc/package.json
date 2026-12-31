@@ -1,0 +1,24 @@
+{
+  "name": "floorball-arena",
+  "productName": "Floorball Arena",
+  "version": "1.0.0",
+  "description": "Floorball Arena für Windows",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "bauen": "electron-builder --win --publish never"
+  },
+  "dependencies": { "electron-updater": "6.8.11" },
+  "devDependencies": { "electron": "45.8.3", "electron-builder": "26.18.0" },
+  "build": {
+    "appId": "at.floorballarena.spiel",
+    "productName": "Floorball Arena",
+    "artifactName": "Floorball-Arena-Setup.${ext}",
+    "directories": { "output": "fertig", "buildResources": "bau" },
+    "files": ["main.js", "preload.js", "spiel/**/*", "bau/icon.png"],
+    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }], "icon": "bau/icon.ico" },
+    "nsis": { "oneClick": false, "perMachine": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "createStartMenuShortcut": true, "shortcutName": "Floorball Arena", "language": "1031", "installerLanguages": ["de_DE"], "deleteAppDataOnUninstall": false },
+    "publish": { "provider": "github" }
+  }
+}

@@ -1,0 +1,17 @@
+node_modules/
+www/
+website/
+pc/spiel/
+pc/fertig/
+android/app/build/
+android/build/
+android/.gradle/
+android/app/src/main/assets/public/
+ios/App/App/public/
+*.p12
+*.p8
+*.jks
+*.keystore
+*.apk
+*.aab
+.DS_Store

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Floorball Arena</title>
+<meta name="claude:search" content="Ein 3D-Floorballspiel (Unihockey) auf Deutsch für iPad, Handy und Computer. Man spielt 5 gegen 5 plus Torhüter gegen die KI, sammelt Spielerkarten in Packs für ein eigenes Traumteam mit Online-Rivalen, Kader-Duellen und Champions, macht mit einem eigenen Spieler Karriere, übt in der Trainingsarena oder tritt online oder zu zweit am gleichen Gerät gegen andere an, auch im Penaltyschießen. Mit Startfilm, 3D-Lobby und animiertem Publikum, steuerbar per Touch, Tastatur oder Controller, mit Bully, Freischlag, Strafen und Penaltyschießen nach IFF-Regeln.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<style>
+:root{color-scheme:light;--ink:#0d2a5c;--soft:#48618e;--blue:#1c70cf;--red:#e02b22;--sun:#ffd21f;--line:#d3deee;--paper:#fff;--u:1;--vw:1vw;--vh:1vh}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:#050f26}
+body{font:500 16px/1.5 Archivo,"Helvetica Neue",Arial,sans-serif;color:var(--ink);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;position:fixed;inset:0}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(38px,calc(var(--vw)*5.4),64px);line-height:.95;font-weight:900;font-stretch:118%;letter-spacing:-.02em}
+h2{font-size:clamp(28px,calc(var(--vw)*3.4),38px);line-height:1.05;font-weight:900;font-stretch:112%;letter-spacing:-.01em}
+h3{font-size:18px;font-weight:800;line-height:1.25}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+[hidden]{display:none!important}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Menüs */
+.screen{position:absolute;inset:0 auto 0 0;width:min(520px,100%);background:var(--paper);padding:clamp(20px,calc(var(--vh)*4),44px) clamp(20px,calc(var(--vw)*3.4),44px);overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;display:flex;flex-direction:column;gap:clamp(14px,calc(var(--vh)*2.2),22px);z-index:5}
+.screen.wide{width:min(720px,100%)}
+.screen>.fill{flex:1}
+.lead{color:var(--soft);max-width:44ch}
+.modes{display:grid;gap:10px;flex:1 1 auto;grid-auto-rows:minmax(min-content,1fr);max-height:560px}
+.mode{display:grid;grid-template-columns:64px 1fr;gap:16px;align-items:center;text-align:left;padding:11px 18px;border-radius:14px;color:#fff;background:var(--red);min-height:78px;transition:transform .12s}
+.mode:active,.cta:active{transform:scale(.985)}
+.mode.y{background:var(--sun);color:var(--ink)}.mode.k{background:var(--ink)}.mode.b{background:var(--blue)}.mode.l{background:#e8f0fa;color:var(--ink)}
+.mode b{display:block;font-size:22px;font-weight:800;line-height:1.15}.mode span{font-size:15px;line-height:1.35;opacity:.95}
+.mode svg{width:64px;height:56px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pill{min-height:44px;padding:8px 16px;border-radius:10px;background:#e8f0fa;font-weight:700}
+.cta{min-height:56px;padding:12px 24px;border-radius:12px;background:var(--red);color:#fff;font-weight:800;font-size:19px;text-align:center}
+.cta.b{background:var(--blue)}.cta.g{background:#e8f0fa;color:var(--ink)}.cta:disabled{opacity:.45}
+.back{align-self:flex-start;min-height:44px;margin:-6px 0 -4px -8px;padding:6px 10px;font-weight:700;color:var(--blue)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:#e8f0fa;border-radius:12px;padding:4px;gap:2px}
+.seg button{min-height:44px;border-radius:9px;font-weight:700;font-size:15px;padding:4px 6px}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.f{display:grid;gap:7px}.f>label,.f>.l{font-weight:700;font-size:15px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.team{border-radius:14px;background:#e8f0fa;padding:12px;display:grid;justify-items:center;gap:4px;text-align:center}
+.team svg{width:min(112px,70%);height:auto}.team b{font-size:18px;line-height:1.2}.team small{font-size:14px;color:var(--soft)}
+.team .row{justify-content:center}.team .row button{width:52px;height:44px;border-radius:10px;background:#fff;font-weight:800;font-size:20px}
+.drills{display:grid;gap:8px}
+.drill{display:grid;grid-template-columns:1fr auto;gap:2px 14px;text-align:left;padding:13px 16px;border-radius:12px;background:#e8f0fa}
+.drill b{font-size:18px}.drill span{color:var(--soft);font-size:15px;line-height:1.35;grid-column:1}.drill em{font-style:normal;font-weight:800;grid-column:2;grid-row:1/3;align-self:center;text-align:right;font-size:15px;color:var(--blue)}
+input[type=text]{font:inherit;font-weight:700;width:100%;min-height:48px;border:2px solid var(--line);border-radius:10px;padding:8px 14px;color:var(--ink);background:#fff;-webkit-user-select:text;user-select:text}
+.list{display:grid;gap:8px}.list>div,.list>button{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#e8f0fa;border-radius:12px;padding:10px 14px;min-height:52px;font-weight:700;text-align:left}
+.note{font-size:15px;color:var(--soft);line-height:1.45}
+.rules{display:grid;gap:14px}.rules p{color:#2b4473;max-width:62ch}
+table{border-collapse:collapse;width:100%;font-size:16px}td,th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:center;font-variant-numeric:tabular-nums}td:first-child,th:first-child{text-align:left}td:nth-child(n+2){font-weight:800}
+.big{font-size:clamp(56px,calc(var(--vw)*9),92px);font-weight:900;line-height:1;font-stretch:112%;font-variant-numeric:tabular-nums}
+
+/* Anzeige im Spiel */
+#hud{position:absolute;inset:0;pointer-events:none;z-index:3}
+#bar{position:absolute;top:10px;left:50%;transform:translateX(-50%);display:flex;align-items:stretch;height:46px;border-radius:10px;overflow:hidden;background:#fff;font-weight:800;box-shadow:0 2px 0 rgba(8,26,58,.35)}
+#bar>span{display:flex;align-items:center;padding:0 12px}
+#bar .t{font-size:17px;gap:7px}#bar .s{font-size:25px;font-weight:900;min-width:42px;justify-content:center;padding:0 8px;font-variant-numeric:tabular-nums}
+#bar .k{background:var(--ink);color:#fff;font-size:18px;min-width:128px;justify-content:center;gap:9px;font-variant-numeric:tabular-nums;order:9}#bar .k small{font-size:14px;font-weight:600;white-space:nowrap}
+#bar svg{width:16px;height:16px;fill:currentColor}
+.pens{position:absolute;top:62px;display:grid;gap:4px;font-weight:800;font-size:15px;font-variant-numeric:tabular-nums}.pens b{background:var(--red);color:#fff;border-radius:7px;padding:3px 9px}
+#p0{right:calc(50% + 62px);justify-items:end}#p1{left:calc(50% + 62px)}
+#msg{position:absolute;top:98px;left:50%;transform:translateX(-50%);background:#fff;border-radius:12px;padding:9px 20px 11px;text-align:center;max-width:min(520px,calc(var(--vw)*72));box-shadow:0 2px 0 rgba(8,26,58,.35);animation:in .18s ease-out}
+#msg b{display:block;font-size:24px;font-weight:900;line-height:1.15;font-stretch:108%}#msg span{font-size:15px;line-height:1.35;display:block}
+#msg.goal{background:var(--sun)}#msg.goal b{font-size:40px}#msg.pen{background:var(--red);color:#fff}#msg.warn b{color:var(--red)}
+@keyframes in{from{transform:translate(-50%,-12px);opacity:0}}
+#fo{position:absolute;left:50%;top:24%;transform:translate(-50%,-50%);font-weight:900;font-size:clamp(28px,calc(var(--vw)*4.4),46px);color:#fff;text-shadow:0 2px 0 var(--ink),0 0 14px rgba(8,26,58,.7);font-stretch:112%;white-space:nowrap}#fo.go{color:var(--sun);font-size:clamp(56px,calc(var(--vw)*9),96px)}
+.top{position:absolute;top:10px;display:flex;gap:8px;pointer-events:auto}.top button{height:46px;min-width:46px;padding:0 13px;border-radius:10px;background:#fff;font-weight:800;font-size:15px;box-shadow:0 2px 0 rgba(8,26,58,.35)}#tl{left:12px}#tr{right:12px}
+#pull[aria-pressed=true]{background:var(--sun)}
+#dr{position:absolute;top:10px;left:50%;transform:translateX(-50%);display:flex;gap:18px;background:#fff;border-radius:10px;padding:5px 18px 6px;font-weight:900;font-size:24px;line-height:1.2;font-variant-numeric:tabular-nums;box-shadow:0 2px 0 rgba(8,26,58,.35);white-space:nowrap}#dr small{display:block;font-size:13px;font-weight:600;color:var(--soft)}
+#tk{position:absolute;left:50%;bottom:92px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:10px;padding:7px 18px;display:flex;gap:10px;align-items:baseline;white-space:nowrap;font-weight:800;animation:tkin .16s ease-out}#tk[hidden]{display:none}#tk b{font-size:24px;font-weight:900;font-stretch:112%}#tk span{color:var(--sun);font-size:18px}#tk.f{background:var(--red)}#tk.f span{color:#fff}@keyframes tkin{from{transform:translateX(-50%) scale(.8)}}
+.trl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:10px;margin:14px 0}.trk1{display:grid;grid-template-columns:48px 1fr;gap:12px;background:#e8f0fa;border-radius:12px;padding:12px 14px}.trk1 h3{font-size:18px;margin:0 0 2px}.trk1 p{font-size:15px;line-height:1.35;margin:0}.trk1 .s{color:var(--soft);margin-top:3px}
+#hint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:10px;padding:9px 16px;font-size:16px;line-height:1.35;max-width:min(380px,calc(var(--vw)*40));text-align:center;font-weight:600}
+#stam{position:absolute;width:170px;height:9px;border-radius:5px;background:rgba(8,26,58,.55);bottom:14px;left:26px;overflow:hidden}#stam i{display:block;height:100%;background:var(--sun);width:100%}
+
+/* Touch-Steuerung */
+#pad{position:absolute;inset:0;z-index:4;touch-action:none}
+#zone{position:absolute;left:0;top:70px;bottom:0;width:50%}
+#base,#knob{position:absolute;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+#base{width:calc(136px*var(--u));height:calc(136px*var(--u));background:rgba(13,42,92,.34);border:3px solid rgba(255,255,255,.75)}
+#knob{width:calc(66px*var(--u));height:calc(66px*var(--u));background:#fff}#knob.sp{background:var(--sun)}
+#btns{position:absolute;right:0;bottom:0;width:calc(330px*var(--u));height:calc(300px*var(--u));pointer-events:none}
+.tb{position:absolute;border-radius:50%;pointer-events:auto;touch-action:none;display:grid;place-content:center;justify-items:center;gap:1px;font-weight:800;line-height:1.05;font-size:calc(15px*var(--u));font-stretch:92%;transition:transform .06s;box-shadow:0 3px 0 rgba(8,26,58,.4)}
+.tb.on{transform:scale(.92)}.tb svg{width:42%;height:auto;aspect-ratio:1;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#bs{right:calc(22px*var(--u));bottom:calc(26px*var(--u));width:calc(124px*var(--u));height:calc(124px*var(--u));background:var(--red);color:#fff;font-size:calc(18px*var(--u))}
+#bp{right:calc(160px*var(--u));bottom:calc(20px*var(--u));width:calc(98px*var(--u));height:calc(98px*var(--u));background:#fff}
+#bt{right:calc(134px*var(--u));bottom:calc(130px*var(--u));width:calc(84px*var(--u));height:calc(84px*var(--u));background:var(--ink);color:#fff}
+#br{right:calc(30px*var(--u));bottom:calc(166px*var(--u));width:calc(84px*var(--u));height:calc(84px*var(--u));background:var(--ink);color:#fff}
+#bs::after{content:'';position:absolute;inset:calc(-15px*var(--u));border-radius:50%;opacity:0;background:conic-gradient(var(--sun) calc(var(--c,0)*1%),rgba(8,26,58,.45) 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 13px*var(--u)),#000 calc(100% - 12px*var(--u)));mask:radial-gradient(farthest-side,transparent calc(100% - 13px*var(--u)),#000 calc(100% - 12px*var(--u)))}#bs.pw::after{opacity:1}#bs.pwx::after{background:#fff}
+#bl{right:calc(268px*var(--u));bottom:calc(22px*var(--u))}#bh{right:calc(238px*var(--u));bottom:calc(101px*var(--u))}#bl,#bh{width:calc(72px*var(--u));height:calc(72px*var(--u));background:#fff;font-size:calc(13px*var(--u))}#br.on{background:var(--sun);color:var(--ink)}
+.dim{opacity:.45}
+.go #bs{animation:pulse .3s infinite alternate}@keyframes pulse{to{transform:scale(1.1)}}
+.left #zone{left:50%}.left #btns{right:auto;left:0;transform:scaleX(-1)}.left .tb{transform:scaleX(-1)}.left .tb.on{transform:scale(-.92,.92)}.left #stam{left:auto;right:26px}
+.keys #btns,.keys #base,.keys #knob{opacity:.0}
+@media (max-width:760px),(max-height:520px){:root{--k:.8}#bar{height:38px}#bar .t{font-size:14px}#bar .s{font-size:20px;min-width:32px}#bar .k{font-size:15px;min-width:92px;padding:0 8px}#bar>span{padding:0 8px}.top button{height:38px;min-width:38px;padding:0 9px;font-size:13px}#msg{top:82px}#msg b{font-size:19px}#msg.goal b{font-size:30px}#hint{bottom:auto;top:112px;max-width:calc(var(--vw)*78);font-size:14px}.pens{top:52px}#dr{font-size:19px;gap:12px}}
+@media (min-width:601px) and (orientation:portrait){#hint{bottom:calc(290px*var(--u))}#tk{bottom:calc(362px*var(--u))}}
+@media (max-width:600px) and (orientation:portrait){.screen{inset:auto 0 0 0;width:100%;max-height:78%;border-radius:18px 18px 0 0;padding:20px}.screen.wide{max-height:92%}#bar{top:56px}#dr{top:56px}#msg{top:128px;max-width:calc(var(--vw)*92);width:max-content}.pens{top:98px}#hint{top:206px}#tk{bottom:calc(330px*var(--u))}#bar .k small{display:none}#bar .k{min-width:70px}}
+</style>
+<link rel="stylesheet" href="modes.css">
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="desk.css">
+</head>
+<body>
+<canvas id="c" aria-label="Spielfeld"></canvas>
+
+<div id="hud" hidden>
+  <div id="bar"><span class="t" id="n0"></span><span class="s" id="s0">0</span><span class="s" id="s1">0</span><span class="t" id="n1"></span><span class="k"><small id="per"></small><b id="clk">00:00</b></span></div>
+  <div class="pens" id="p0"></div><div class="pens" id="p1"></div>
+  <div id="dr" hidden></div><div id="msg" hidden><b></b><span></span></div><div id="fo" hidden></div><div id="tk" hidden></div><div id="hint" hidden></div>
+  <div id="stam"><i></i></div><div id="pow" hidden><i></i></div><div id="gph" hidden></div>
+</div>
+<div id="pad" hidden>
+  <div id="zone"></div><div id="base"></div><div id="knob"></div>
+  <div id="btns">
+    <button class="tb" id="bs"><svg viewBox="0 0 24 24"><path d="M5 3l9 14c1 2 3 3 6 3"/><circle cx="19" cy="13" r="2"/></svg><span>Schuss</span></button>
+    <button class="tb" id="bp"><svg viewBox="0 0 24 24"><path d="M3 12h16M13 6l6 6-6 6"/></svg><span>Pass</span></button>
+    <button class="tb" id="bt"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2-5M17 3v4h-4"/></svg><span>Trick</span></button>
+    <button class="tb" id="br"><svg viewBox="0 0 24 24"><path d="M5 6l6 6-6 6M12 6l6 6-6 6"/></svg><span>Sprint</span></button>
+    <button class="tb sm" id="bl" hidden><svg viewBox="0 0 24 24"><circle cx="5" cy="17" r="2.2"/><path d="M8 15L19 6M12 5.500h7.500V13"/></svg><span>Lauf</span></button>
+    <button class="tb sm" id="bh" hidden><svg viewBox="0 0 24 24"><path d="M3 18C6 6 15 4 20 15M20.500 8.500V15H14"/></svg><span>Hoch</span></button>
+  </div>
+  <div class="top" id="tl"><button id="pause">Pause</button><button id="cam">Kamera</button></div>
+  <div class="top" id="tr"><button id="pull" aria-pressed="false">6. Feldspieler</button><button id="newball" hidden>Neuer Ball</button></div>
+</div>
+
+<div id="duo" hidden></div><div id="sob" hidden></div>
+<div id="gs" hidden><div id="gsx"><div id="gst" aria-hidden="true">Tor!</div><div id="gsm" role="status"><span id="gsn"></span><div><small id="gsf"></small><b id="gsb"></b><em id="gsi"></em></div></div><div id="gsr">Wiederholung</div></div><button id="gsk" hidden><span id="gsg"></span><span id="gsl"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5l8 7-8 7zM13 5l8 7-8 7z"/></svg></button><div id="brk" hidden></div><div id="gsw" aria-hidden="true"><i></i><i></i><i></i></div></div>
+<section id="menu" hidden>
+  <header class="mt0"><h1 class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#fff"/><g fill="#0b1d44"><circle cx="50" cy="50" r="9"/><circle cx="74" cy="50" r="7.5"/><circle cx="62" cy="29" r="7.5"/><circle cx="38" cy="29" r="7.5"/><circle cx="26" cy="50" r="7.5"/><circle cx="38" cy="71" r="7.5"/><circle cx="62" cy="71" r="7.5"/><circle cx="88" cy="38" r="4"/><circle cx="73" cy="17" r="4"/><circle cx="50" cy="10" r="4"/><circle cx="27" cy="17" r="4"/><circle cx="12" cy="38" r="4"/><circle cx="12" cy="62" r="4"/><circle cx="27" cy="83" r="4"/><circle cx="50" cy="90" r="4"/><circle cx="73" cy="83" r="4"/><circle cx="88" cy="62" r="4"/></g></svg><span>Floorball<i>Arena</i></span></h1><div class="mw" id="mwallet"></div><button class="ic" data-fs hidden aria-label="Vollbild"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button><button class="ic" data-go="opts" aria-label="Einstellungen"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.4"/><circle cx="9" cy="17" r="2.4"/></svg></button></header>
+  <div class="tls">
+    <button class="tl big" data-go="ut"><span class="im" id="im-ut"></span><span class="tx"><b>Traumteam</b><span id="ts-ut">Karten sammeln, Rivalen, Duelle und Champions</span></span></button>
+    <button class="tl " data-go="car"><span class="im" id="im-car"></span><span class="tx"><b>Karriere</b><span id="ts-car">Dein eigener Spieler</span></span></button>
+    <button class="tl " data-go="match"><span class="im" id="im-match"></span><span class="tx"><b>Match</b><span id="ts-match">Drei Drittel gegen die KI</span></span></button>
+    <button class="tl " data-go="sides"><span class="im" id="im-sides"></span><span class="tx"><b>Zu zweit</b><span id="ts-sides">Am gleichen Gerät</span></span></button>
+    <button class="tl " data-go="train"><span class="im" id="im-train"></span><span class="tx"><b>Training</b><span id="ts-train">Tricks, Schüsse, Penaltys</span></span></button>
+    <button class="tl " data-go="online"><span class="im" id="im-online"></span><span class="tx"><b>Online</b><span id="ts-online">Bis zu vier Leute</span></span></button>
+  </div>
+  <div class="plate" id="plate"></div>
+  <nav class="mf"><button data-go="help">Steuerung</button><button data-go="gpad">Controller</button><button data-go="tricks">Tricks</button><button data-go="rules">Regeln</button><button data-go="recht" id="mre" hidden>Rechtliches</button><button id="bye" hidden>Beenden</button><claude-share></claude-share></nav>
+</section>
+
+<section class="screen" id="match" hidden>
+  <button class="back" data-go="menu">Zurück</button><h2>Match einrichten</h2>
+  <div class="vs"><div class="team" id="ta"></div><div class="team" id="tb"></div></div>
+  <div class="f"><span class="l">Gegner</span><div class="seg" id="diff"></div></div>
+  <div class="f"><span class="l">Echte Spielzeit pro Drittel</span><div class="seg" id="len"></div><p class="note">Die Uhr zeigt immer 20 Minuten und läuft entsprechend schneller. Sie stoppt bei jeder Unterbrechung.</p></div>
+  <button class="cta" id="start">Anpfiff</button>
+</section>
+
+<section id="sides" hidden>
+  <header><button class="back" data-go="menu">Zurück</button><h2>Wer spielt wo?</h2><div class="seg" id="sdk"></div></header>
+  <div id="sdt"></div>
+  <div class="sdm"><div id="sdl"></div><p class="note" id="sde">Verbinde einen Controller, dann erscheint er hier.</p></div>
+  <footer><div class="f" id="sdlen"><span class="l">Echte Spielzeit pro Drittel</span><div class="seg" id="sdlens"></div></div><div class="f" id="sdson"><span class="l">Schüsse pro Team</span><div class="seg" id="sdsons"></div></div><div class="f" id="sdki"><span class="l">Stärke der KI</span><div class="seg" id="sdkis"></div></div><div class="sdg"><div id="sdhint"></div><button class="cta" id="sdgo">Anpfiff</button></div></footer>
+</section>
+
+<section class="screen" id="train" hidden>
+  <button class="back" data-go="menu">Zurück</button><h2>Trainingsarena</h2><div class="drills" id="drills"></div><button class="cta g" data-go="tricks">Alle Tricks ansehen</button>
+  <div class="f"><span class="l">Freies Training: Verteidiger</span><div class="seg" id="defs"></div></div>
+  <div class="f"><span class="l">Stärke von Torhüter und Verteidigern</span><div class="seg" id="tdiff"></div></div>
+</section>
+
+<section class="screen wide" id="tricks" hidden>
+  <button class="back" id="trb">Zurück</button><h2>Tricks</h2><p class="lead">Mit dem Ball wird der linke blaue Button zum Trick-Button. Tippen, wischen oder halten macht verschiedene Tricks.</p>
+  <div class="trl" id="trl"></div>
+  <div class="rules"><div><h3>Wann sie klappen</h3><p>Der Technik-Wert deiner Karte hilft dir, der Abwehr-Wert des Gegners hilft ihm. Wer denselben Trick zweimal hintereinander macht, wird leichter durchschaut.</p></div><div><h3>Kombos</h3><p>Reihe verschiedene Tricks schnell aneinander. Tricks kosten Ausdauer, also teil sie dir ein.</p></div><div><h3>Beim Penalty</h3><p>Der Ball muss Richtung Tor laufen, deshalb gibt es dort keinen Stopp-Trick. Der Zorro ist nach den Regeln nur einmal pro Penalty erlaubt.</p></div></div>
+</section>
+
+<section class="screen" id="online" hidden>
+  <button class="back" id="oback">Zurück</button><h2>Online spielen</h2>
+  <p class="note" id="ostat" role="status">Verbindung wird aufgebaut …</p>
+  <div class="f"><label for="nick">Dein Name im Spiel</label><input type="text" id="nick" maxlength="14" autocomplete="off" spellcheck="false"></div>
+  <div id="olobby" class="f" hidden><button class="cta" id="ohost">Neues Spiel öffnen</button><span class="l" style="margin-top:8px">Offene Spiele</span><div class="list" id="ogames"></div></div>
+  <div id="oroom" class="f" hidden><span class="l">In diesem Spiel</span><div class="list" id="opeers"></div><div class="seg" id="oside"></div>
+    <div id="ohostc" class="f"><span class="l">Stärke der KI-Spieler im anderen Team</span><div class="seg" id="odiff"></div><span class="l">Spielzeit pro Drittel</span><div class="seg" id="olen"></div><button class="cta" id="ostart">Anpfiff</button></div>
+    <p class="note" id="owait">Der Gastgeber startet das Spiel.</p></div>
+  <div class="f"><p class="note">Zum Mitspielen brauchen die anderen einen Claude-Account und Zugriff auf dieses Spiel. Lade sie über „Teilen“ ein, dann öffnen alle dieselbe Seite.</p><div class="row"><claude-share></claude-share><claude-people></claude-people></div></div>
+</section>
+
+<section class="screen" id="opts" hidden>
+  <button class="back" data-go="menu">Zurück</button><h2>Einstellungen</h2>
+  <div class="f"><span class="l">Kamera</span><div class="seg" id="ocam"></div></div>
+  <div class="f"><span class="l">Größe der Buttons</span><div class="seg" id="osize"></div></div>
+  <div class="f"><span class="l">Joystick</span><div class="seg" id="ohand"></div></div>
+  <div class="f"><span class="l">Ton</span><div class="seg" id="osnd"></div></div>
+  <div class="f"><span class="l">Musik im Menü</span><div class="seg" id="omus"></div><p class="note" id="omn"></p><button class="cta g" id="omx">Nächstes Lied</button></div>
+  <div class="f"><span class="l">Grafik</span><div class="seg" id="ogfx"></div><p class="note">„Automatisch“ vereinfacht die Halle nur, wenn dein Gerät ruckelt.</p></div>
+  <div class="f"><span class="l">Startfilm und Einlauf</span><div class="seg" id="ocine"></div></div>
+  <div class="f"><span class="l">Wiederholung nach Toren</span><div class="seg" id="orep"></div></div>
+  <div class="f" id="ffs"><span class="l">Vollbild beim Start</span><div class="seg" id="ofs"></div></div>
+  <div class="f" id="fqu"><span class="l">Bild am Handy</span><div class="seg" id="oqu"></div></div>
+  <div class="f"><span class="l">Menü im Traumteam</span><div class="seg" id="olay"></div></div>
+  <div class="f"><span class="l">Vibration am Controller</span><div class="seg" id="orum"></div></div>
+  <div class="f" id="fvib" hidden><span class="l">Vibration am Gerät</span><div class="seg" id="ovib"></div></div>
+  <div class="f" id="fkauf" hidden><span class="l">Käufe mit echtem Geld</span><div class="seg" id="okf"></div><p class="note">Ausgeblendet verschwinden alle Preise in Euro. Spielen und Münzen verdienen geht weiter wie immer.</p></div>
+  <div class="f" id="frecht" hidden><button class="cta g" data-go="recht">Datenschutz und Impressum</button></div>
+</section>
+
+<section class="screen wide" id="recht" hidden>
+  <button class="back" data-go="menu">Zurück</button><h2>Rechtliches</h2><div class="rtx" id="rtx"></div>
+</section>
+
+<section class="screen wide" id="gpad" hidden>
+  <button class="back" data-go="menu">Zurück</button><h2>Controller</h2><p class="lead" id="gpst" role="status"></p>
+  <div class="gps" id="gpt"></div>
+  <div class="rules"><div><h3>Tricks</h3><p>Der rechte Stick ist dein Trick-Stick. Drück ihn quer zur Laufrichtung für den Zieher, nach vorn für den Tunnel und zurück für den Stopp-Trick. Den Trick-Button kannst du auch doppelt drücken (Lupfer) oder halten (Zorro).</p></div><div><h3>Schießen</h3><p>Schuss halten, mit dem linken Stick das Eck wählen, loslassen. Drückst du beim Halten auf Pass, wird daraus eine Täuschung.</p></div><div><h3>In den Menüs</h3><p>Mit Stick oder Steuerkreuz bewegst du die Auswahl, der untere Button bestätigt, der rechte geht zurück. Der rechte Stick scrollt.</p></div></div>
+</section>
+
+<section class="screen wide" id="help" hidden>
+  <button class="back" data-go="menu">Zurück</button><h2>Steuerung</h2>
+  <p class="lead">Der linke Daumen läuft, der rechte spielt. Die Buttons wechseln ihre Funktion, je nachdem, wer den Ball hat.</p>
+  <table><thead><tr><th>Button</th><th>Mit Ball</th><th>Ohne Ball</th></tr></thead><tbody>
+  <tr><td>Rot</td><td>Schuss</td><td>Klauen</td></tr><tr><td>Weiß</td><td>Pass</td><td>Spieler wechseln</td></tr><tr><td>Blau links</td><td>Trick</td><td>Schuss blocken</td></tr><tr><td>Blau rechts</td><td>Sprint</td><td>Sprint</td></tr></tbody></table>
+  <div class="rules">
+    <div><h3>Schuss zielen</h3><p>Halte den roten Button: Der Punkt im Tor zeigt, wohin der Ball geht. Mit dem Joystick wählst du das Eck, ohne Joystick nimmt das Spiel die freie Seite. Noch genauer geht es, wenn du den Daumen auf Rot verschiebst. Loslassen schießt.</p></div>
+    <div><h3>Kurz oder lang</h3><p>Kurz tippen schießt flach, schnell und genau. Länger halten macht den Schuss härter und höher. Der Kreis im Tor zeigt, wie stark der Ball streuen kann: Er wächst mit der Entfernung und wenn dich ein Gegner bedrängt.</p></div>
+    <div><h3>Nicht überziehen</h3><p>Der gelbe Ring um den Button zeigt die Kraft. Hältst du lange weiter, wird er weiß und der Ball fliegt übers Tor. Steht auf „Schwer“ oder „Profi“ ein Gegner direkt neben dir, gibt es „Hoher Stock“.</p></div>
+    <div><h3>Passen</h3><p>Der helle Ring zeigt, wer den Ball bekommt. Der Pass läuft mit ihm mit, solange ihn niemand abfängt. Zeigt dein Pfeil hinter das eigene Tor, spielst du hinten herum auf die andere Seite.</p></div>
+    <div><h3>Laufpass und hoher Pass</h3><p>„Lauf“ spielt den Ball in den freien Raum, und dein Mitspieler sprintet hin. „Hoch“ hebt ihn über die Kellen der Gegner. Er kommt sicherer an, ist aber langsamer. Die Richtung gibst du mit dem Joystick vor. Tastatur: R und F. Controller: Laufpass auf Y oder Dreieck, hoher Pass auf LB oder L1.</p></div>
+    <div><h3>Direktschuss</h3><p>Halte den roten Button schon, während der Pass zu dir unterwegs ist, und lass los. Der Schuss geht sofort raus.</p></div>
+    <div><h3>Tricks</h3><p>Neun Tricks stecken im blauen Button. Zeichnungen und Tipps stehen unter „Alle Tricks“, üben kannst du sie in der Trickschule.</p><button class="cta g" data-go="tricks" style="margin-top:8px">Alle Tricks</button></div>
+    <div><h3>Bully</h3><p>Warte auf „Jetzt!“ und tippe dann so schnell du kannst. Zu früh ist ein Fehler. Mit dem Joystick bestimmst du, wohin der Ball geht.</p></div>
+    <div><h3>In der Karriere</h3><p>Du steuerst nur deinen eigenen Spieler. Hat dein Team den Ball, forderst du ihn mit „Rufen“. Ohne Ball kannst du klauen und Schüsse blocken.</p></div>
+    <div><h3>Mit Tastatur</h3><p>Pfeile oder WASD laufen, Leertaste schießt oder klaut, E passt oder wechselt, R ist der Laufpass, F der hohe Pass, Q macht Tricks oder blockt, 1 bis 6 sind Zieher, Tunnel, Stopp-Trick, Lupfer, Zorro und Täuschung, Umschalt sprintet, Esc macht Pause. In den Menüs wählst du mit den Pfeilen und bestätigst mit Enter. Im Traumteam wechselst du am Computer mit Q und E den Reiter.</p></div>
+    <div><h3>Zu zweit</h3><p>Jeder schiebt sein Steuergerät auf eine Seite: Controller, linke oder rechte Tastaturhälfte oder eine Hälfte vom Touchscreen. Beide auf derselben Seite geht im 5 gegen 5 auch, dann spielt ihr zusammen gegen die KI.</p></div>
+    <div><h3>Als Torhüter im Penaltyschießen</h3><p>Tritt der andere an, bist du der Torhüter. Lauf mit dem Joystick mit und drück den roten Button für die Parade, genau wenn der Schuss kommt. Wer zu früh abspringt, liegt am Boden.</p></div>
+  </div>
+</section>
+
+<section class="screen wide" id="rules" hidden>
+  <button class="back" data-go="menu">Zurück</button><h2>So wird hier gespielt</h2><p class="lead">Grundlage ist das Regelwerk der International Floorball Federation, gültig seit 1. Juli 2026.</p>
+  <div class="rules">
+    <div><h3>Spielzeit</h3><p>Drei Drittel zu 20 Minuten. Nach jedem Drittel wechseln die Seiten. Bei Gleichstand folgen 10 Minuten Verlängerung bis zum ersten Tor, danach Penaltyschießen mit je fünf Schützen.</p></div>
+    <div><h3>Bully</h3><p>Am Mittelpunkt zu Beginn jedes Drittels und nach jedem Tor. Alle anderen stehen mindestens 3 Meter entfernt.</p></div>
+    <div><h3>Einschlag</h3><p>Fliegt der Ball über die Bande, bekommt ihn das andere Team, 1,5 Meter vom Rand entfernt. Im Aus hinter der Torlinie wird vom Bullypunkt gespielt.</p></div>
+    <div><h3>Freischlag</h3><p>Für Stockschlag, Halten, Haken, Stoßen, hohen Stock, Ball über Kniehöhe, Rückpass zum Torhüter und passives Spiel. Gegner halten 3 Meter Abstand, der Ausführungsort liegt mindestens 3,5 Meter vor dem Schutzraum. Ein direktes Tor zählt.</p></div>
+    <div><h3>Schutzraum</h3><p>Die rote Fläche vor dem Tor gehört allein dem Torhüter. Wer als Feldspieler dort stehen bleibt, verursacht einen Freischlag.</p></div>
+    <div><h3>Strafen</h3><p>Grobe Fouls geben 2 Minuten, Haken 2+2. Das Team spielt dann in Unterzahl. Trifft der Gegner in Überzahl, ist eine Strafe vorbei. Behält das gefoulte Team den Ball, wird die Strafe angezeigt und das Spiel läuft weiter.</p></div>
+    <div><h3>Penalty</h3><p>Wird eine klare Torchance durch ein Foul verhindert, läuft ein Spieler allein aufs Tor. Der Ball muss immer in Bewegung Richtung Tor bleiben.</p></div>
+    <div><h3>Torhüter</h3><p>Er spielt ohne Stock und muss den Ball innerhalb von 3 Sekunden abwerfen. Du kannst ihn jederzeit für einen sechsten Feldspieler herausnehmen.</p></div>
+    <div><h3>Was vereinfacht ist</h3><p>Kopfspiel, Springen, Spielen im Liegen, persönliche Strafen über 10 Minuten und Auszeiten gibt es im Spiel nicht. Penaltys starten hier 5 Meter hinter der Mittellinie in der Angriffshälfte. Müde Reihen wechseln von selbst.</p></div>
+  </div>
+</section>
+
+<section class="screen" id="paus" hidden><h2>Pause</h2><button class="cta" id="resume">Weiterspielen</button><button class="cta g" data-go="tricks">Alle Tricks</button><button class="cta g" data-fs hidden>Vollbild</button><button class="cta g" id="pcam">Kamera wechseln</button><button class="cta g" id="psnd">Ton aus</button><button class="cta g" id="again">Neu starten</button><button class="cta g" id="quit">Zum Hauptmenü</button></section>
+<section class="screen" id="end" hidden><h2 id="et"></h2><div class="big" id="es"></div><p class="lead" id="ex"></p><table id="estat"></table><p class="note" id="egoals"></p><button class="cta" id="ego"></button><button class="cta g" id="equit">Zum Hauptmenü</button></section>
+<section class="full" id="ut" hidden></section>
+<section class="full" id="car" hidden></section>
+<div id="vs" hidden></div>
+<div id="title" hidden><div class="tlogo"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#fff"/><g fill="#0b1d44"><circle cx="50" cy="50" r="9"/><circle cx="74" cy="50" r="7.5"/><circle cx="62" cy="29" r="7.5"/><circle cx="38" cy="29" r="7.5"/><circle cx="26" cy="50" r="7.5"/><circle cx="38" cy="71" r="7.5"/><circle cx="62" cy="71" r="7.5"/><circle cx="88" cy="38" r="4"/><circle cx="73" cy="17" r="4"/><circle cx="50" cy="10" r="4"/><circle cx="27" cy="17" r="4"/><circle cx="12" cy="38" r="4"/><circle cx="12" cy="62" r="4"/><circle cx="27" cy="83" r="4"/><circle cx="50" cy="90" r="4"/><circle cx="73" cy="83" r="4"/><circle cx="88" cy="62" r="4"/></g></svg><span>Floorball<i>Arena</i></span></div><p id="tgo">Tippen zum Starten</p><div id="tdr"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="17" width="36" height="19" rx="4"/><path d="M14 11a15 15 0 0 1 20 0M34 11l1-6M34 11h-6"/></g></svg><span>Halte dein Handy quer</span><button type="button" data-hoch>Lieber hochkant</button></div></div>
+<div id="flash"></div><div id="toast" role="status" hidden></div>
+<div id="boot"><div class="tlogo"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#fff"/><g fill="#0b1d44"><circle cx="50" cy="50" r="9"/><circle cx="74" cy="50" r="7.5"/><circle cx="62" cy="29" r="7.5"/><circle cx="38" cy="29" r="7.5"/><circle cx="26" cy="50" r="7.5"/><circle cx="38" cy="71" r="7.5"/><circle cx="62" cy="71" r="7.5"/><circle cx="88" cy="38" r="4"/><circle cx="73" cy="17" r="4"/><circle cx="50" cy="10" r="4"/><circle cx="27" cy="17" r="4"/><circle cx="12" cy="38" r="4"/><circle cx="12" cy="62" r="4"/><circle cx="27" cy="83" r="4"/><circle cx="50" cy="90" r="4"/><circle cx="73" cy="83" r="4"/><circle cx="88" cy="62" r="4"/></g></svg><span>Floorball<i>Arena</i></span></div><div class="ld"><i id="ldb"></i></div><p id="ldt">Halle wird aufgebaut …</p></div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>window.THREE||document.write('<script src="https://unpkg.com/three@0.160.0/build/three.min.js"><\/script>')</script>
+<script src="platform.js"></script>
+<script src="screen.js"></script>
+<script src="sim.js"></script>
+<script src="tricks.js"></script>
+<script src="body.js"></script>
+<script src="view.js"></script>
+<script src="stage.js"></script>
+<script src="world.js"></script>
+<script src="events.js"></script>
+<script src="squads.js"></script>
+<script src="nations.js"></script>
+<script src="pad.js"></script>
+<script src="sound.js"></script>
+<script src="app.js"></script>
+<script src="cut.js"></script>
+<script src="duo.js"></script>
+<script src="modes.js"></script>
+<script src="laden.js"></script>
+<script src="desk.js"></script>
+</body>
+</html>

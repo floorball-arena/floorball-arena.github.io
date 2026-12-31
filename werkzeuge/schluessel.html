@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Android-Schlüssel erzeugen</title>
+<style>body{font:17px/1.5 system-ui,sans-serif;max-width:640px;margin:0 auto;padding:28px 20px 60px;color:#13233f;background:#f3f6fb}h1{font-size:30px;line-height:1.15}label{display:block;font-weight:700;margin-top:16px}input{font:inherit;width:100%;padding:12px;border:2px solid #b9c8de;border-radius:10px;box-sizing:border-box}button{font:inherit;font-weight:700;padding:13px 20px;border:0;border-radius:10px;background:#1560bd;color:#fff;margin:18px 10px 0 0;min-height:48px}button:disabled{background:#93a6c4}.w{background:#fff3cf;border-radius:12px;padding:14px 16px;margin-top:20px}textarea{width:100%;height:110px;font:12px/1.4 monospace;box-sizing:border-box;border-radius:10px;border:2px solid #b9c8de;padding:10px;margin-top:8px}#ok{display:none;margin-top:26px}</style></head><body>
+<h1>Android-Schlüssel erzeugen</h1>
+<p>Mit diesem Schlüssel unterschreibst du deine App für Google Play. Die Seite läuft nur auf deinem Computer, nichts wird übertragen.</p>
+<label for="n">Dein Name oder deine Firma</label><input id="n" autocomplete="off">
+<label for="p">Neues Passwort (mindestens 12 Zeichen)</label><input id="p" type="password" autocomplete="new-password">
+<label for="q">Passwort wiederholen</label><input id="q" type="password" autocomplete="new-password">
+<button id="los">Schlüssel erzeugen</button><p id="s" role="status"></p>
+<div id="ok"><h2>Fertig</h2><ol><li>Speichere die Datei an einem sicheren Ort, am besten doppelt.<br><button id="dl">floorball-schluessel.p12 speichern</button></li><li>Kopiere diesen Text in GitHub als Secret <b>ANDROID_SCHLUESSEL</b>:<textarea id="b" readonly></textarea><button id="cp">Text kopieren</button></li><li>Leg dein Passwort in GitHub als Secret <b>ANDROID_SCHLUESSEL_PASSWORT</b> an.</li></ol></div>
+<div class="w"><b>Wichtig:</b> Gib Datei und Passwort niemandem und lade sie nie ins Projekt hoch. Geht der Schlüssel verloren, kannst du bei Google Play einen neuen Upload-Schlüssel beantragen, das dauert aber ein paar Tage.</div>
+<script src="forge.min.js"></script>
+<script>
+const $ = i => document.getElementById(i); let der = '';
+$('los').onclick = () => { const n = $('n').value.trim(), p = $('p').value; if (!n) return $('s').textContent = 'Bitte einen Namen eintragen.'; if (p.length < 12) return $('s').textContent = 'Das Passwort braucht mindestens 12 Zeichen.'; if (/[^\x20-\x7e]/.test(p)) return $('s').textContent = 'Bitte nur Buchstaben ohne Umlaute, Ziffern und einfache Zeichen verwenden.'; if (p !== $('q').value) return $('s').textContent = 'Die beiden Passwörter sind verschieden.';
+  $('los').disabled = true; $('s').textContent = 'Der Schlüssel wird berechnet, das kann bis zu einer Minute dauern …';
+  forge.pki.rsa.generateKeyPair({ bits: 4096, workers: -1 }, (e, k) => { $('los').disabled = false; if (e) return $('s').textContent = 'Das hat nicht geklappt: ' + e; const c = forge.pki.createCertificate(); c.publicKey = k.publicKey; c.serialNumber = '01' + forge.util.bytesToHex(forge.random.getBytesSync(8)); c.validity.notBefore = new Date(); c.validity.notAfter = new Date(); c.validity.notAfter.setFullYear(c.validity.notBefore.getFullYear() + 40); const a = [{ name: 'commonName', value: n, valueTagClass: forge.asn1.Type.UTF8 }]; c.setSubject(a); c.setIssuer(a); c.sign(k.privateKey, forge.md.sha256.create());
+    der = forge.asn1.toDer(forge.pkcs12.toPkcs12Asn1(k.privateKey, [c], p, { algorithm: '3des', friendlyName: 'floorball' })).getBytes(); $('b').value = forge.util.encode64(der); $('ok').style.display = 'block'; $('s').textContent = ''; $('p').value = $('q').value = ''; }); };
+$('dl').onclick = () => { const u = new Uint8Array(der.length); for (let i = 0; i < der.length; i++) u[i] = der.charCodeAt(i); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([u], { type: 'application/x-pkcs12' })); a.download = 'floorball-schluessel.p12'; a.click(); };
+$('cp').onclick = () => { $('b').select(); navigator.clipboard ? navigator.clipboard.writeText($('b').value).catch(() => document.execCommand('copy')) : document.execCommand('copy'); $('cp').textContent = 'Kopiert'; };
+</script></body></html>

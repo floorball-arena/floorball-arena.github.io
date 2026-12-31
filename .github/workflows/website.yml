@@ -1,0 +1,40 @@
+# Stellt die Website online (GitHub Pages): Startseite, Download, Spiel im Browser, Impressum, Datenschutz.
+name: 4 Website
+# Läuft nach jeder neuen Windows-Version von selbst, sonst von Hand über „Run workflow“.
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ['3 Windows-Programm']
+    types: [completed]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: website
+  cancel-in-progress: true
+jobs:
+  online:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.seite.outputs.page_url }}
+    env:
+      VEROEFFENTLICHEN: '1'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Gibt es schon ein Windows-Programm zum Herunterladen?
+        run: |
+          DATEI="https://github.com/$GITHUB_REPOSITORY/releases/latest/download/Floorball-Arena-Setup.exe"
+          if curl -sfIL -o /dev/null "$DATEI"; then echo "WINDOWS=$DATEI" >> "$GITHUB_ENV"; else echo "Noch keine Windows-Version, auf der Seite steht: kommt bald."; fi
+      - run: node werkzeuge/bauen.js website
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: website
+      - id: seite
+        uses: actions/deploy-pages@v4

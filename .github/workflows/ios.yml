@@ -1,0 +1,61 @@
+# Baut die App für iPhone und iPad auf einem Mac von GitHub.
+# Ohne Apple-Zugang: nur ein Probebau. Mit Zugang (drei Secrets und Team-ID): Upload zu TestFlight / App Store Connect.
+name: 2 iPhone- und iPad-App
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  bauen:
+    runs-on: macos-26
+    timeout-minutes: 60
+    env:
+      APPLE_KEY: ${{ secrets.APPLE_KEY }}
+      APPLE_KEY_ID: ${{ secrets.APPLE_KEY_ID }}
+      APPLE_ISSUER_ID: ${{ secrets.APPLE_ISSUER_ID }}
+      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: xcodebuild -version
+      - run: npm ci --ignore-scripts
+      - run: node werkzeuge/bauen.js app
+      - run: npx cap sync ios
+      - name: Probebau
+        if: env.APPLE_KEY == ''
+        run: xcodebuild build -project ios/App/App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO
+      - name: Bauen und zu App Store Connect hochladen
+        if: env.APPLE_KEY != ''
+        env:
+          VEROEFFENTLICHEN: '1'
+        run: |
+          set -euo pipefail
+          node werkzeuge/bauen.js app
+          npx cap sync ios
+          VERSION=$(node -p "require('./package.json').version")
+          KEY="$RUNNER_TEMP/AuthKey_$APPLE_KEY_ID.p8"
+          printf '%s\n' "$APPLE_KEY" > "$KEY"
+          xcodebuild archive -project ios/App/App.xcodeproj -scheme App -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="${{ github.run_number }}" DEVELOPMENT_TEAM="$APPLE_TEAM_ID" \
+            CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO
+          cat > "$RUNNER_TEMP/export.plist" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>teamID</key><string>$APPLE_TEAM_ID</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>uploadSymbols</key><true/>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict></plist>
+          PLIST
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/App.xcarchive" -exportOptionsPlist "$RUNNER_TEMP/export.plist" \
+            -exportPath "$RUNNER_TEMP/fertig" -allowProvisioningUpdates \
+            -authenticationKeyPath "$KEY" -authenticationKeyID "$APPLE_KEY_ID" -authenticationKeyIssuerID "$APPLE_ISSUER_ID"
+          rm -f "$KEY"

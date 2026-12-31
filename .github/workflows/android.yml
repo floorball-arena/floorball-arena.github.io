@@ -1,0 +1,52 @@
+# Baut die Android-App. Ergebnis unter "Artifacts": eine Test-App zum direkten Installieren (APK)
+# und, sobald der Schlüssel hinterlegt ist, die Datei für Google Play (AAB).
+name: 1 Android-App
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  bauen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      BAU_NUMMER: ${{ github.run_number }}
+      SCHLUESSEL: ${{ secrets.ANDROID_SCHLUESSEL }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci --ignore-scripts
+      - run: node werkzeuge/bauen.js app
+      - run: npx cap sync android
+      - name: Test-App bauen
+        working-directory: android
+        run: chmod +x gradlew && ./gradlew assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Floorball-Arena-Test-App
+          path: android/app/build/outputs/apk/debug/*.apk
+      - name: Fassung für Google Play bauen
+        if: env.SCHLUESSEL != ''
+        env:
+          ANDROID_SCHLUESSEL_PASSWORT: ${{ secrets.ANDROID_SCHLUESSEL_PASSWORT }}
+          ANDROID_SCHLUESSEL_DATEI: ${{ runner.temp }}/schluessel.p12
+          VEROEFFENTLICHEN: '1'
+        run: |
+          printf '%s' "$SCHLUESSEL" | tr -d '[:space:]' | base64 -d > "$ANDROID_SCHLUESSEL_DATEI"
+          node werkzeuge/bauen.js app
+          npx cap sync android
+          cd android && ./gradlew bundleRelease --no-daemon
+          rm -f "$ANDROID_SCHLUESSEL_DATEI"
+      - uses: actions/upload-artifact@v7
+        if: env.SCHLUESSEL != ''
+        with:
+          name: Floorball-Arena-Google-Play
+          path: android/app/build/outputs/bundle/release/*.aab

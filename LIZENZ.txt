@@ -1,0 +1,4 @@
+Floorball Arena: Alle Rechte vorbehalten.
+
+Der Quelltext, die Grafiken und die Musik dieses Spiels dürfen ohne Erlaubnis nicht kopiert, verändert oder weiterverbreitet werden.
+Ausgenommen sind die verwendeten fremden Werke. Sie stehen mit ihren Lizenzen im Spiel unter "Rechtliches", in lib/ und in werkzeuge/LIZENZ-forge.txt.
