@@ -1,11 +1,11 @@
 # Antworten für die Fragebögen
 
-Die Antworten passen zur Version 1.0.0. Wenn du später Werbung, Statistiken, Konten oder den Online-Modus einbaust, ändern sie sich.
+Die Antworten passen zur Version 1.1.0 mit Online-Modus. Wenn du später Werbung, Statistiken, Konten oder einen Chat einbaust, ändern sie sich.
 
 ## Datenschutz
 
-**Google Play, Datensicherheit:** Erhebt oder teilt deine App Nutzerdaten? **Nein.** Käufe laufen über Google Play selbst und zählen hier nicht.  
-**App Store, App-Datenschutz:** **Daten werden nicht erfasst.**  
+**Google Play, Datensicherheit:** Im Online-Modus gehen Spielname und Spieldaten an den Server und die Mitspieler. Sie werden nur im Arbeitsspeicher verarbeitet und nicht gespeichert (Google nennt das „flüchtig“). Gib deshalb an: Daten werden erhoben: **Ja**, Art: **Personenbezogene Daten → Name** (Spielname) und **App-Aktivitäten → Andere Aktionen**, flüchtig verarbeitet: **Ja**, freiwillig: **Ja**, Zweck: **App-Funktion**, geteilt mit anderen Firmen: **Nein**, bei der Übertragung verschlüsselt: **Ja**. Käufe laufen über Google Play selbst und zählen hier nicht.  
+**App Store, App-Datenschutz:** **Daten werden nicht erfasst.** Apple zählt nur Daten, die länger gespeichert werden, als für die Anfrage nötig ist.  
 **Werbung:** Nein. **Werbe-ID:** Nein. **Konto nötig:** Nein, alles ist ohne Anmeldung zugänglich.
 
 ## Altersfreigabe
@@ -20,8 +20,9 @@ Die Antworten passen zur Version 1.0.0. Wenn du später Werbung, Statistiken, Ko
 | Käufe im Spiel | Ja |
 | Bezahlte Zufallsinhalte (Lootboxen, Kartenpacks für Geld) | Nein. Packs gibt es nur für erspielte Münzen, Münzen kann man nicht kaufen, auch nicht über Punkte |
 | Angebote mit Zeitlimit oder begrenzter Menge | Nein, nicht für Geld oder Punkte |
-| Kontakt zu anderen Spielern, Chat | Nein |
-| Standort teilen, Internetzugang im Spiel | Nein |
+| Spielen mit anderen über das Internet | Ja, freiwillig im Online-Modus |
+| Chat, Nachrichten, Bilder zwischen Spielern | Nein. Andere sehen nur Spielname, Vereinsname und Aufstellung. Unhöfliche Namen blendet das Spiel aus |
+| Standort teilen, freier Internetzugang im Spiel | Nein |
 | Anreize, täglich wiederzukommen | Ja, wenn danach gefragt wird: Es gibt tägliche Aufträge und ein Tagesgeschenk. Verpasste Tage werden nachgeholt, es gibt keine Strafe |
 
 Beschreib es genau so, auch wenn dadurch eine höhere Stufe herauskommt. Falsche Angaben können dazu führen, dass das Spiel entfernt wird.

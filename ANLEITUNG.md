@@ -87,5 +87,17 @@ Sobald das Spiel in den Stores ist, trag die Links unter `googlePlay` und `appSt
 
 - **Käufe:** Echtes Geld und Arena-Punkte kaufen nur Dinge, die man vorher genau sieht. Zufalls-Packs gibt es nur für erspielte Münzen. Bezahlte Zufalls-Packs würden in Europa die Altersstufe PEGI 16 bedeuten.
 - **Ligen:** Die Namen sind nur leicht geändert. Eine Liga könnte sich trotzdem beschweren. Ganz sicher wärst du mit frei erfundenen Namen.
-- **Online-Modus:** Er läuft nur in der Claude-Version. Für die Apps bräuchte er einen eigenen Server und ist dort ausgeblendet.
+- **Online-Modus:** Er braucht den kleinen Server aus dem Ordner `server`. Wie du ihn einschaltest, steht im nächsten Abschnitt. Solange bei `server` in `angaben.json` nichts steht, ist der Modus ausgeblendet.
 - **Geheim halten:** Schlüsseldateien und Passwörter gehören nie ins Projekt und nie in einen Chat, auch nicht zu mir.
+
+## Online-Server
+
+Der Server liegt im Ordner `server` und läuft gratis bei Cloudflare. Er verbindet nur die Geräte und speichert nichts.
+
+1. Leg auf dash.cloudflare.com ein kostenloses Konto an. Eine Zahlungsart brauchst du nicht.
+2. Öffne **Workers & Pages → Create application → Import a repository** und verbinde GitHub mit der Organisation `floorball-arena`.
+3. Wähl das Projekt `floorball-arena.github.io`. Als Name trägst du `floorball-online` ein, bei **Root directory** (oder **Path**) `server`. Der Deploy-Befehl bleibt `npx wrangler deploy`.
+4. Klick auf **Deploy**. Danach zeigt Cloudflare eine Adresse wie `floorball-online.DEINNAME.workers.dev`.
+5. Trag diese Adresse in `angaben.json` bei `server` ein und bring eine neue Version heraus.
+
+Der Gratis-Tarif reicht nach meiner Schätzung für etwa 80 Online-Matches am Tag. Ist er aufgebraucht, geht Online bis Mitternacht (UTC) nicht. Kosten entstehen dabei keine.

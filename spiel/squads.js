@@ -12,11 +12,12 @@ function aiTeam(t) { // KI-Kader mit ungefähr dem gewünschten Gesamtwert, meis
 }
 const getOf = P => id => id === 'me' ? P.m && Object.assign({ id: 'me', me: true, ovr: W.ovr(P.m.pos, P.m.s), club: null, L: null, full: P.m.name }, P.m) : card(id, (P.u && P.u[id]) || 0), sqOf = P => ({ gk: P.g, l: P.l });
 const txt = (s, n) => String(s).replace(/[^\p{L}\p{N} .\-]/gu, '').trim().slice(0, n);
+const nett = s => typeof FBN === 'undefined' ? s : FBN.sauber(s); // unhöfliche Namen ausblenden
 function cleanP(p) { // Kader von einem fremden Gerät prüfen: nur echte Karten und erlaubte Werte
   try {
     const ids = [p.g, ...p.l[0], ...p.l[1]]; if (p.l.length !== 2 || p.l.some(l => l.length !== 5) || new Set(ids.map(i => String(i).replace(/[#*!].*/, ''))).size !== 11) return null; // derselbe Spieler darf nur einmal vorkommen
-    const out = { n: txt(p.n, 18) || 'Gegner', k: clamp(p.k | 0, 0, KITS.length - 1), g: String(p.g), l: p.l.map(l => l.map(String)), u: {} };
-    if (ids.includes('me')) { const m = p.m, s = {}; for (const k of FK) s[k] = clamp(m.s[k] | 0, 1, 99); out.m = { name: txt(m.name, 13) || 'Ich', num: clamp(m.num | 0, 1, 99), pos: ['V', 'C', 'F'].includes(m.pos) ? m.pos : 'F', s, look: { s: clamp(m.look.s | 0, 0, 5), c: clamp(m.look.c | 0, 0, 6), h: clamp(m.look.h | 0, 0, 4) }, nat: LEAGUES.some(L => L.id === m.nat) ? m.nat : 'at' }; }
+    const out = { n: nett(txt(p.n, 18)) || 'Gegner', k: W.PREM && W.PREM[(p.k | 0) - 100] ? p.k | 0 : clamp(p.k | 0, 0, KITS.length - 1), g: String(p.g), l: p.l.map(l => l.map(String)), u: {} };
+    if (ids.includes('me')) { const m = p.m, s = {}; for (const k of FK) s[k] = clamp(m.s[k] | 0, 1, 99); out.m = { name: nett(txt(m.name, 13)) || 'Ich', num: clamp(m.num | 0, 1, 99), pos: ['V', 'C', 'F'].includes(m.pos) ? m.pos : 'F', s, look: { s: clamp(m.look.s | 0, 0, 5), c: clamp(m.look.c | 0, 0, 6), h: clamp(m.look.h | 0, 0, 4) }, nat: LEAGUES.some(L => L.id === m.nat) ? m.nat : 'at' }; }
     for (const id of ids) { if (!getOf(out)(id)) return null; const u = p.u && p.u[id]; if (u) out.u[id] = clamp(u | 0, 0, 3); }
     return out;
   } catch (e) { return null; }

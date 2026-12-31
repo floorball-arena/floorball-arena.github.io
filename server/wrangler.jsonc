@@ -1,0 +1,13 @@
+{
+  // Online-Server von Floorball Arena. Läuft im Gratis-Tarif von Cloudflare.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "floorball-online",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "durable_objects": { "bindings": [{ "name": "RAUM", "class_name": "Raum" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Raum"] }],
+  // Webseiten, die mitspielen dürfen, durch Leerzeichen getrennt. Die Apps und die PC-Version sind immer erlaubt.
+  "vars": { "SEITEN": "https://floorball-arena.github.io" }
+}

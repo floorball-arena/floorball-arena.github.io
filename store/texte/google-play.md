@@ -18,8 +18,11 @@ Sammle über 1.300 Karten aus sieben Ligen. Stell zwei Reihen auf, achte auf die
 KARRIERE
 Spiel als du selbst. Trainiere, werde besser, wechsle zu größeren Vereinen und schaff es in die Topligen.
 
-ZU ZWEIT
-Match oder Penaltyschießen gegen einen Freund am gleichen Gerät, mit Controllern oder am geteilten Bildschirm.
+GEGEN FREUNDE
+Match oder Penaltyschießen am gleichen Gerät, mit Controllern oder am geteilten Bildschirm. Oder online: Spiel öffnen, Code verschicken, loslegen. Auch gegen Freunde am PC und im Browser.
+
+RIVALEN
+Lass dein Traumteam online gegen andere Kader antreten und steig zehn Divisionen auf.
 
 TRICKS UND TRAINING
 In der Trainingsarena lernst du Tricks wie den Zorro, dazu Laufpässe, hohe Pässe und den richtigen Schuss.
@@ -28,7 +31,7 @@ DEIN STIL
 Trikots mit Mustern, Schläger, Bälle, Böden und Torjubel. Ausrüstung ändert nur das Aussehen, nie die Stärke.
 
 GUT ZU WISSEN
-Steuerung mit Joystick und Knöpfen am Bildschirm oder mit Controller. Läuft offline, ohne Konto und ohne Werbung. Alle Vereine und Spieler sind erfunden. Freiwillige Käufe: Bei jedem Kauf siehst du vorher genau, was du bekommst.
+Steuerung mit Joystick und Knöpfen am Bildschirm oder mit Controller. Ohne Konto und ohne Werbung. Alles außer dem Online-Modus läuft offline. Alle Vereine und Spieler sind erfunden. Freiwillige Käufe: Bei jedem Kauf siehst du vorher genau, was du bekommst.
 
 **Kategorie:** Spiele, Sport  
 **Tags:** Sport, Einzelspieler, Offline
@@ -44,4 +47,4 @@ Steuerung mit Joystick und Knöpfen am Bildschirm oder mit Controller. Läuft of
 
 **Short description:** 3D floorball: build your dream team, start a career, play a friend on one device.
 
-**Full description:** 5-on-5 floorball in 3D with face-offs, free hits, penalties and shoot-outs. Collect over 1,300 cards from seven leagues, start a career as your own player, or play a friend on the same device. Works offline, no account, no ads. The game itself is in German. All clubs and players are fictional. Card packs cost only coins you earn by playing; every real-money purchase shows exactly what you get.
+**Full description:** 5-on-5 floorball in 3D with face-offs, free hits, penalties and shoot-outs. Collect over 1,300 cards from seven leagues, start a career as your own player, or play friends online or on the same device. No account, no ads. The game itself is in German. All clubs and players are fictional. Card packs cost only coins you earn by playing; every real-money purchase shows exactly what you get.

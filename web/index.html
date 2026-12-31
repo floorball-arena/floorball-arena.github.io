@@ -21,7 +21,7 @@
 <section class="band" id="spiel">
   <div class="block"><div><h2>Bau dir dein Traumteam</h2><p>Sammle Karten aus sieben Ligen, bring die Chemie in deine Reihen und spiel dich mit Kader-Duellen, Champions und Saison nach oben. Die Chancen stehen auf jedem Pack.</p></div><img src="bilder/traumteam.jpg" alt="Aufstellung im Traumteam mit zwei Reihen und Torhüter" loading="lazy" width="1280" height="720"></div>
   <div class="block um"><div><h2>Vom Neuling zum Star</h2><p>In der Karriere spielst du als du selbst. Trainiere Tricks und Schüsse, verdiene Punkte für deine Werte und wechsle zu größeren Vereinen.</p></div><img src="bilder/tor.jpg" alt="Torjubel mit Flammen neben dem Tor" loading="lazy" width="1280" height="720"></div>
-  <div class="block"><div><h2>Zu zweit auf dem Sofa</h2><p>Ein ganzes Match oder ein Penaltyschießen gegen einen Freund, am gleichen Gerät. Am besten mit zwei Controllern, am PC reicht auch einer.</p></div><img src="bilder/menue.jpg" alt="Hauptmenü mit Traumteam, Karriere, Match, Zu zweit und Training" loading="lazy" width="1280" height="720"></div>
+  <div class="block"><div><h2><!--WENN server-->Gegen Freunde<!--SONST-->Zu zweit auf dem Sofa<!--ENDE--></h2><p>Ein ganzes Match oder ein Penaltyschießen gegen einen Freund, am gleichen Gerät. Am besten mit zwei Controllern, am PC reicht auch einer.<!--WENN server--> Oder ihr spielt online, jeder an seinem eigenen Gerät.<!--SONST--><!--ENDE--></p></div><img src="bilder/menue.jpg" alt="Hauptmenü mit Traumteam, Karriere, Match, Zu zweit und Training" loading="lazy" width="1280" height="720"></div>
 </section>
 
 <section class="pc" id="pc">
@@ -37,7 +37,8 @@
   <details><summary>Ist das Spiel wirklich gratis?</summary><p>Ja. Am PC und im Browser gibt es keine Käufe. In den Apps kannst du freiwillig Trikots, Schläger oder Spieler kaufen. Alles davon bekommst du auch mit Münzen, die du beim Spielen verdienst.</p></details>
   <details><summary>Kann man Zufalls-Packs mit echtem Geld kaufen?</summary><p>Nein. Packs gibt es nur für Münzen und als Belohnung. Bei jedem Kauf mit Geld siehst du vorher genau, was du bekommst.</p></details>
   <details><summary>Wo wird mein Spielstand gespeichert?</summary><p>Auf deinem Gerät. Du brauchst kein Konto, dafür lässt sich der Spielstand nicht zwischen PC, Handy und Browser übertragen.</p></details>
-  <details><summary>Brauche ich Internet?</summary><p>Nein. Nach dem Herunterladen läuft alles offline. Internet brauchst du nur für neue Versionen und für Käufe in den Apps.</p></details>
+  <details><summary>Brauche ich Internet?</summary><p>Nein. Nach dem Herunterladen läuft alles offline. Internet brauchst du nur für <!--WENN server-->Online-Spiele, <!--SONST--><!--ENDE-->neue Versionen und Käufe in den Apps.</p></details><!--WENN server-->
+  <details><summary>Wie spiele ich online gegen Freunde?</summary><p>Tippt alle im Hauptmenü auf „Online“. Einer öffnet ein Spiel, die anderen wählen es aus der Liste oder geben den Code ein. PC, Handy und Browser können gegeneinander spielen. Ein Konto braucht ihr nicht.</p></details><!--SONST--><!--ENDE-->
 </section>
 </main>
 <footer><p>Alle Vereine und Spieler sind erfunden. Floorball Arena gehört zu keinem Verband und keiner Liga.</p><nav><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav></footer>

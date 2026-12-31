@@ -4,7 +4,7 @@
    android / ios = App aus dem Store      pc  = Programm für Windows */
 {
 const C = window.Capacitor, nat = !!(C && C.isNativePlatform && C.isNativePlatform()), kind = nat ? C.getPlatform() : window.FBPC ? 'pc' : window.FBWEB ? 'web' : 'claude', plug = n => nat && C.Plugins ? C.Plugins[n] : null;
-const P = window.FBP = { kind, native: nat, app: nat || kind === 'pc', online: kind === 'claude', iap: null, plug, ready: null };
+const P = window.FBP = { kind, native: nat, app: nat || kind === 'pc', online: kind === 'claude' || !!window.FBSRV, iap: null, plug, ready: null };
 document.documentElement.dataset.p = kind;
 
 /* ---------- Spielstand: in der App zusätzlich im Speicher des Geräts, falls das System den Browser-Speicher leert ---------- */

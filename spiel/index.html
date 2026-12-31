@@ -175,11 +175,11 @@ table{border-collapse:collapse;width:100%;font-size:16px}td,th{padding:7px 4px;b
   <button class="back" id="oback">Zurück</button><h2>Online spielen</h2>
   <p class="note" id="ostat" role="status">Verbindung wird aufgebaut …</p>
   <div class="f"><label for="nick">Dein Name im Spiel</label><input type="text" id="nick" maxlength="14" autocomplete="off" spellcheck="false"></div>
-  <div id="olobby" class="f" hidden><button class="cta" id="ohost">Neues Spiel öffnen</button><span class="l" style="margin-top:8px">Offene Spiele</span><div class="list" id="ogames"></div></div>
-  <div id="oroom" class="f" hidden><span class="l">In diesem Spiel</span><div class="list" id="opeers"></div><div class="seg" id="oside"></div>
-    <div id="ohostc" class="f"><span class="l">Stärke der KI-Spieler im anderen Team</span><div class="seg" id="odiff"></div><span class="l">Spielzeit pro Drittel</span><div class="seg" id="olen"></div><button class="cta" id="ostart">Anpfiff</button></div>
+  <div id="olobby" class="f" hidden><button class="cta" id="ohost">Neues Spiel öffnen</button><span class="l" style="margin-top:8px">Offene Spiele</span><div class="list" id="ogames"></div><label for="ocode" style="margin-top:8px">Mit Code beitreten</label><div class="row"><input type="text" id="ocode" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" style="flex:1 1 140px;text-transform:uppercase"><button class="cta g" id="ojoin" style="flex:1 1 140px">Beitreten</button></div></div>
+  <div id="oroom" class="f" hidden><p class="note">Code für Freunde: <b id="ocd" style="font-size:1.5em;letter-spacing:.14em;color:#fff"></b></p><span class="l">In diesem Spiel</span><div class="list" id="opeers"></div><div class="seg" id="oside"></div>
+    <div id="ohostc" class="f"><span class="l">Wer darf mitspielen?</span><div class="seg" id="opub"></div><span class="l">Stärke der KI-Spieler im anderen Team</span><div class="seg" id="odiff"></div><span class="l">Spielzeit pro Drittel</span><div class="seg" id="olen"></div><button class="cta" id="ostart">Anpfiff</button></div>
     <p class="note" id="owait">Der Gastgeber startet das Spiel.</p></div>
-  <div class="f"><p class="note">Zum Mitspielen brauchen die anderen einen Claude-Account und Zugriff auf dieses Spiel. Lade sie über „Teilen“ ein, dann öffnen alle dieselbe Seite.</p><div class="row"><claude-share></claude-share><claude-people></claude-people></div></div>
+  <div class="f"><p class="note" id="onote">Zum Mitspielen brauchen die anderen einen Claude-Account und Zugriff auf dieses Spiel. Lade sie über „Teilen“ ein, dann öffnen alle dieselbe Seite.</p><div class="row" id="oshare"><claude-share></claude-share><claude-people></claude-people></div></div>
 </section>
 
 <section class="screen" id="opts" hidden>
@@ -271,6 +271,7 @@ table{border-collapse:collapse;width:100%;font-size:16px}td,th{padding:7px 4px;b
 <script src="nations.js"></script>
 <script src="pad.js"></script>
 <script src="sound.js"></script>
+<script src="netz.js"></script>
 <script src="app.js"></script>
 <script src="cut.js"></script>
 <script src="duo.js"></script>
