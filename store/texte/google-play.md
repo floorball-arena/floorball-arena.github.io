@@ -31,7 +31,7 @@ DEIN STIL
 Trikots mit Mustern, Schläger, Bälle, Böden und Torjubel. Ausrüstung ändert nur das Aussehen, nie die Stärke.
 
 GUT ZU WISSEN
-Steuerung mit Joystick und Knöpfen am Bildschirm oder mit Controller. Ohne Konto und ohne Werbung. Alles außer dem Online-Modus läuft offline. Alle Vereine und Spieler sind erfunden. Freiwillige Käufe: Bei jedem Kauf siehst du vorher genau, was du bekommst.
+Steuerung mit Joystick und Knöpfen am Bildschirm oder mit Controller. Ohne Konto und ohne Werbung. Alles außer dem Online-Modus läuft offline. Alle Vereine und Spieler sind erfunden. Das Spiel ist gratis, es gibt keine Käufe.
 
 **Kategorie:** Spiele, Sport  
 **Tags:** Sport, Einzelspieler, Offline
@@ -47,4 +47,4 @@ Steuerung mit Joystick und Knöpfen am Bildschirm oder mit Controller. Ohne Kont
 
 **Short description:** 3D floorball: build your dream team, start a career, play a friend on one device.
 
-**Full description:** 5-on-5 floorball in 3D with face-offs, free hits, penalties and shoot-outs. Collect over 1,300 cards from seven leagues, start a career as your own player, or play friends online or on the same device. No account, no ads. The game itself is in German. All clubs and players are fictional. Card packs cost only coins you earn by playing; every real-money purchase shows exactly what you get.
+**Full description:** 5-on-5 floorball in 3D with face-offs, free hits, penalties and shoot-outs. Collect over 1,300 cards from seven leagues, start a career as your own player, or play friends online or on the same device. No account, no ads. The game itself is in German. All clubs and players are fictional. The game is free: no purchases, card packs cost only coins you earn by playing.

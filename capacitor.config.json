@@ -8,7 +8,6 @@
   "ios": { "contentInset": "never", "scrollEnabled": false, "preferredContentMode": "mobile", "webContentsDebuggingEnabled": false },
   "plugins": {
     "SystemBars": { "hidden": true, "insetsHandling": "css", "initialViewportFitValueHint": "cover", "style": "DARK" },
-    "SplashScreen": { "launchAutoHide": false, "backgroundColor": "#050f26", "androidScaleType": "CENTER_CROP", "showSpinner": false, "splashFullScreen": true, "splashImmersive": true },
-    "NativePurchases": { "autoFinishTransactions": false }
+    "SplashScreen": { "launchAutoHide": false, "backgroundColor": "#050f26", "androidScaleType": "CENTER_CROP", "showSpinner": false, "splashFullScreen": true, "splashImmersive": true }
   }
 }

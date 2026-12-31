@@ -33,6 +33,5 @@ unihockey,innebandy,hockey,sport,karten,sammeln,manager,karriere,halle,team,offl
 The game needs no account or login. Everything except the online mode works offline. The user interface is in German.
 Main menu: "Traumteam" = card team mode, "Karriere" = career, "Match" = quick match, "Zu zweit" = two players on one device, "Training" = practice, "Online" = play with others over the internet.
 Online mode: tap "Online", then "Neues Spiel öffnen" to host. "Anpfiff" starts the match, also without a second player. There is no chat; other players only see a nickname, which is filtered for offensive words.
-In-app purchases: open "Traumteam", then "Shop", then "Arena-Punkte". "Käufe wiederherstellen" (restore purchases) is on the same page.
-Real money and the points currency only buy items that are fully shown before the purchase. Card packs with random content can only be bought with coins earned by playing. Coins are not for sale.
+There are no in-app purchases and no ads. Card packs and all items in the shop cost coins that are earned by playing. Coins cannot be bought.
 All clubs, players and sponsors are fictional.

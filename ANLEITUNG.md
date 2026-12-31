@@ -11,8 +11,8 @@ Fang mit Website und PC-Version an: Die kosten nichts und brauchen kein Store-Ko
 | iPhone und iPad | Apple Developer Program | 99 US-Dollar pro Jahr | einige Tage |
 
 - **Alter:** Die Store-Konten gibt es erst ab 18. Bist du jünger, muss ein Elternteil das Konto auf seinen Namen anlegen.
-- **Name und Adresse:** Mit Käufen im Spiel giltst du in der EU als Händler. Dann zeigen die Stores deinen Namen, deine Adresse, E-Mail und Telefonnummer öffentlich an. Dasselbe gilt für Name und Adresse im Impressum.
-- **Steuern:** Einnahmen aus Käufen musst du versteuern, und du brauchst vielleicht ein Gewerbe. Frag vorher bei der WKO oder einer Steuerberatung.
+- **Name und Adresse:** Das Impressum auf der Website zeigt Name und Adresse öffentlich. In den Stores musst du sie nicht zeigen, solange du mit dem Spiel nichts verdienst und dich nicht als Händler einträgst.
+- **Steuern:** Das Spiel hat keine Käufe und keine Werbung, also gibt es keine Einnahmen. Baust du später etwas ein, das Geld bringt, frag vorher bei der WKO oder einer Steuerberatung.
 
 Ein Mac ist nicht nötig. Die Apps werden auf Computern von GitHub gebaut.
 
@@ -54,26 +54,22 @@ Das Windows-Programm hat keine bezahlte Unterschrift. Windows zeigt deshalb am A
 
 5. Konto auf play.google.com/console anlegen, dann **App erstellen**: Floorball Arena, Deutsch, Spiel, kostenlos.
 6. Unter **Interner Test** die `.aab`-Datei hochladen.
-7. Zahlungsprofil anlegen und die Artikel aus `store/texte/produkte.md` eintragen und aktivieren.
-8. Dich selbst unter **Lizenztests** eintragen. Dann kannst du alle Käufe ausprobieren, ohne zu bezahlen.
-9. Texte, Bilder und Fragebögen ausfüllen. Alles liegt fertig in `store/`.
+7. Texte, Bilder und Fragebögen ausfüllen. Alles liegt fertig in `store/`.
 
 **Pflichttest**
 
-10. Mit einem neuen privaten Konto brauchst du einen **geschlossenen Test mit mindestens 12 Leuten, die 14 Tage am Stück angemeldet bleiben**. Lade lieber 15 bis 20 ein, zum Beispiel aus deinem Verein.
-11. Danach **Produktionszugriff beantragen** und veröffentlichen.
+8. Mit einem neuen privaten Konto brauchst du einen **geschlossenen Test mit mindestens 12 Leuten, die 14 Tage am Stück angemeldet bleiben**. Lade lieber 15 bis 20 ein, zum Beispiel aus deinem Verein.
+9. Danach **Produktionszugriff beantragen** und veröffentlichen.
 
 ## 5. iPhone und iPad
 
 1. Beim **Apple Developer Program** anmelden.
-2. In App Store Connect unter **Geschäftliches** den Vertrag für bezahlte Apps annehmen und Bank- und Steuerdaten eintragen. Ohne ihn funktionieren die Käufe nicht.
-3. Auf developer.apple.com unter **Identifiers** die App-ID `at.floorballarena.spiel` anlegen.
-4. In App Store Connect: **Apps → + → Neue App**. iOS, Floorball Arena, Deutsch, diese App-ID.
-5. **Benutzer und Zugriff → Integrationen → App Store Connect API**: einen Schlüssel mit der Rolle **Admin** erzeugen und die `.p8`-Datei laden. Das geht nur einmal.
-6. Auf GitHub vier Secrets anlegen: `APPLE_KEY` (ganzer Inhalt der `.p8`-Datei), `APPLE_KEY_ID`, `APPLE_ISSUER_ID` und `APPLE_TEAM_ID` (steht unter Membership).
-7. **Actions → 2 iPhone- und iPad-App → Run workflow**. Die App landet in **TestFlight**. Probier sie dort auf deinem iPad aus.
-8. Artikel aus `store/texte/produkte.md` anlegen. Bei der ersten Version musst du sie zusammen mit der App zur Prüfung einreichen.
-9. Texte, Bilder und Hinweise aus `store/texte/app-store.md` einfügen und **Zur Prüfung einreichen**.
+2. Auf developer.apple.com unter **Identifiers** die App-ID `at.floorballarena.spiel` anlegen.
+3. In App Store Connect: **Apps → + → Neue App**. iOS, Floorball Arena, Deutsch, diese App-ID.
+4. **Benutzer und Zugriff → Integrationen → App Store Connect API**: einen Schlüssel mit der Rolle **Admin** erzeugen und die `.p8`-Datei laden. Das geht nur einmal.
+5. Auf GitHub vier Secrets anlegen: `APPLE_KEY` (ganzer Inhalt der `.p8`-Datei), `APPLE_KEY_ID`, `APPLE_ISSUER_ID` und `APPLE_TEAM_ID` (steht unter Membership).
+6. **Actions → 2 iPhone- und iPad-App → Run workflow**. Die App landet in **TestFlight**. Probier sie dort auf deinem iPad aus.
+7. Texte, Bilder und Hinweise aus `store/texte/app-store.md` einfügen und **Zur Prüfung einreichen**.
 
 ## 6. Neue Versionen
 
@@ -85,7 +81,7 @@ Sobald das Spiel in den Stores ist, trag die Links unter `googlePlay` und `appSt
 
 ## Gut zu wissen
 
-- **Käufe:** Echtes Geld und Arena-Punkte kaufen nur Dinge, die man vorher genau sieht. Zufalls-Packs gibt es nur für erspielte Münzen. Bezahlte Zufalls-Packs würden in Europa die Altersstufe PEGI 16 bedeuten.
+- **Käufe:** Es gibt keine. Alles im Shop kostet Münzen, die man beim Spielen verdient.
 - **Ligen:** Die Namen sind nur leicht geändert. Eine Liga könnte sich trotzdem beschweren. Ganz sicher wärst du mit frei erfundenen Namen.
 - **Online-Modus:** Er braucht den kleinen Server aus dem Ordner `server`. Wie du ihn einschaltest, steht im nächsten Abschnitt. Solange bei `server` in `angaben.json` nichts steht, ist der Modus ausgeblendet.
 - **Geheim halten:** Schlüsseldateien und Passwörter gehören nie ins Projekt und nie in einen Chat, auch nicht zu mir.

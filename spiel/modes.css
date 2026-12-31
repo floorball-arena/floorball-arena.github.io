@@ -112,13 +112,13 @@
 /* Handy quer: alles etwas kleiner, damit mehr auf den Bildschirm passt */
 @media (max-height:470px) and (orientation:landscape){.full{zoom:.78}.full>.wk{zoom:1.282}.rw .card,.rw .emp{--w:96px}}
 
-/* Laden: Ausrüstung, Spieler, Arena-Punkte */
+/* Laden: Ausrüstung und Spieler */
 .lkt,.lkr{display:flex;flex-wrap:wrap;gap:8px}.lkt button,.lkr button{min-height:44px;padding:0 18px;border-radius:22px;background:rgba(255,255,255,.1);color:#fff;font-weight:800;font-size:16px}.lkt button[aria-current],.lkr button[aria-pressed=true]{background:#fff;color:#0b1d44}
 .lkg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.lki{display:grid;gap:7px;align-content:start;text-align:left;background:var(--s1,#12305f);color:#fff;border-radius:16px;padding:10px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}.lki b{font-size:16px;line-height:1.2}.lki[aria-pressed=true]{outline:3px solid var(--sun)}
 .lkp{display:block;width:100%;aspect-ratio:1;border-radius:11px;background:#0b1d44 url(laden.webp) 0 0/600% 600%}.lkp.no{background:rgba(255,255,255,.08);display:grid;place-items:center}.lkp.no svg{width:44%;height:44%;opacity:.7}.lkp.big{width:min(300px,calc(var(--vw)*60));justify-self:center}
-.lkc{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}.lkc .coin,.lkc .apx{font-size:16px;min-height:0;padding:0;background:none}.lks{font-size:15px;color:#ffe27a;font-weight:700}
+.lkc{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}.lkc .coin{font-size:16px;min-height:0;padding:0;background:none}.lks{font-size:15px;color:#ffe27a;font-weight:700}
 .lkps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}.lkps.one{grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr))}.lkb{background:var(--s1,#12305f);color:#fff;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:9px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}.lkb h3,.lkb p{margin:0}.lkb p{flex:1;font-size:15px;line-height:1.45;color:#c9d7ee}.lkb .row{align-items:center;gap:10px}
-.lkcs{display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap}.lkcs .card,.modal .lkcs .card{--w:88px}.lkcs.n1 .card,.modal .lkcs.n1 .card{--w:150px}.pc .modal .lkcs .card{--w:calc(var(--u)*15)}.pc .modal .lkcs.n1 .card{--w:calc(var(--u)*26)}.lkcs .lkp{width:88px;flex:none}.lkk{width:88px;height:88px}.krn{width:1em;height:1em;margin-left:.35em;vertical-align:-.1em}
+.lkcs{display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap}.lkcs .card,.modal .lkcs .card{--w:88px}.lkcs.n1 .card,.modal .lkcs.n1 .card{--w:150px}.pc .modal .lkcs .card{--w:calc(var(--u)*15)}.pc .modal .lkcs.n1 .card{--w:calc(var(--u)*26)}.lkcs .lkp{width:88px;flex:none}
 .modal .lkcs{grid-column:1/-1}
 html:not([data-p=claude]) claude-share,html:not([data-p=claude]) claude-people{display:none}
 .rtx{display:grid;gap:12px;font-size:16px;line-height:1.5}.rtx h3{font-size:20px;margin:10px 0 0}.rtx p,.rtx ul{margin:0}.rtx a{color:#8fd0ff}

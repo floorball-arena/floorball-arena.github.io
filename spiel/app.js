@@ -16,7 +16,7 @@ const DRILLS = [
   ['target', 'Zielschießen', '60 Sekunden auf die leuchtende Scheibe'], ['slalom', 'Slalom', 'Acht Hütchen im Wechsel, dann ein Tor schießen'],
   ['pass', 'Passkarussell', '60 Sekunden den leuchtenden Mitspieler finden'], ['pen', 'Penalty', 'Fünf Anläufe gegen den Torhüter']];
 const tm = x => typeof x === 'object' ? x : TEAMS[x]; // Teams: Nummer (feste Auswahl) oder eigenes Objekt (Traumteam, Karriere)
-const S = Object.assign({ cine: 1, rep: 1, gfx: 'auto', rum: 1, mper: 120, mdiff: 1, ta: 0, tb: 1, diff: 1, per: 180, cam: 'tv', size: 1, hand: 'r', snd: 1, mus: 2, kauf: 1, vib: 1, defs: 0, tdiff: 1, nick: 'Spieler ' + (10 + Math.random() * 89 | 0) }, store.get('set', {})); const save = () => store.set('set', S);
+const S = Object.assign({ cine: 1, rep: 1, gfx: 'auto', rum: 1, mper: 120, mdiff: 1, ta: 0, tb: 1, diff: 1, per: 180, cam: 'tv', size: 1, hand: 'r', snd: 1, mus: 2, vib: 1, defs: 0, tdiff: 1, nick: 'Spieler ' + (10 + Math.random() * 89 | 0) }, store.get('set', {})); const save = () => store.set('set', S);
 if (!TEAMS[S.ta]) S.ta = 0; if (!TEAMS[S.tb] || S.tb === S.ta) S.tb = (S.ta + 1) % TEAMS.length;
 
 /* ---------- Ton ---------- */
@@ -63,8 +63,8 @@ function musUI() { const m = FBK.Mus; $('omn').textContent = !S.mus ? 'Die Musik
 FBK.Mus.sub = musUI; $('omx').onclick = () => FBK.Mus.next(); musUI();
 /* Gerät: Kacheln, Einstellungen und Rücktaste je nachdem, wo das Spiel läuft */
 if (!FBP.online) { const b = document.querySelector('.tl[data-go=online]'); b.dataset.go = 'shop'; b.innerHTML = '<span class="im" id="im-shop"></span><span class="tx"><b>Shop</b><span>Packs, Trikots und Spieler</span></span><span id="im-online" hidden></span>'; } // im-online: das Bild braucht auch die PC-Ansicht
-$('fkauf').hidden = !FBP.iap; $('fvib').hidden = !FBP.native; if (FBP.native) $('ffs').hidden = $('fqu').hidden = true;
-redraw.push(seg('okf', () => [[1, 'Anzeigen'], [0, 'Ausblenden']], () => S.kauf, put('kauf')), seg('ovib', () => [[1, 'An'], [0, 'Aus']], () => S.vib, put('vib')));
+$('fvib').hidden = !FBP.native; if (FBP.native) $('ffs').hidden = $('fqu').hidden = true;
+redraw.push(seg('ovib', () => [[1, 'An'], [0, 'Aus']], () => S.vib, put('vib')));
 $('bye').hidden = FBP.kind !== 'pc'; $('bye').onclick = () => FBP.quit();
 if (window.FBREC) { $('mre').hidden = $('frecht').hidden = false; $('rtx').innerHTML = FBREC; $('rtx').addEventListener('click', e => { const a = e.target.closest('a[href^=http]'); if (a) { e.preventDefault(); FBP.link(a.href); } }); }
 const devBack = () => { const A = GP.app; if (cine || G && G.cine || A.gate() === 2) { A.skip(); return true; } if (A.playing()) { A.pause(); return true; } if (cur === 'paus') { A.resume(); return true; } if (cur === 'menu' || !cur) return false; Nav.back(); return true; };
